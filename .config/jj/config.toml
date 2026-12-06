@@ -24,8 +24,9 @@ behavior = "own"
 [git]
 # Keep jj and git repos in same directory for interop
 colocate = true
-# Sign commits when pushing to remote
-sign-on-push = true
+
+[revsets]
+git-sign-on-push = "~signed() & mine()"
 
 [templates]
 log = '''
