@@ -1,73 +1,109 @@
 {
   "reload_style_on_change": true,
-  "layer": "bottom",
   "position": "top",
-  "height": 36,
-  "margin-top": 8,
+  "height": 34,
+  "spacing": 0,
 
-  // All modules in center to create island effect
-  "modules-left": [],
-  "modules-center": ["niri/window", "niri/language", "niri/workspaces", "tray", "clock", "pulseaudio", "network", "custom/theme"],
-  "modules-right": [],
+  // Workspaces + window title on the left, clock dead-center, status right.
+  "modules-left": ["niri/workspaces", "niri/window", "custom/cava"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "custom/rex-server",
+    "custom/rex-sessions",
+    "custom/rex-clients",
+    "cpu",
+    "memory",
+    "custom/notifications",
+    "pulseaudio",
+    "network",
+    "niri/language",
+    "tray",
+    "custom/theme",
+    "custom/power"
+  ],
 
-    "niri/workspaces": {
+  "niri/workspaces": {
     "on-click": "activate",
+    "on-scroll-up": "niri msg action focus-workspace-up",
+    "on-scroll-down": "niri msg action focus-workspace-down",
     "format": "{icon}",
+    // ○ / ● both come from OpenMono Nerd itself — identical metrics,
+    // so every button centers the same way.
     "format-icons": {
-      "active": "",
+      "active": "●",
       "default": "○"
-      // "1": "",
-      // "2": " ",
-      // "3": "○",
-      // "4": "○",
-      // "5": "○",
-      // "6": " ",
-      // "7": "○",
-      // "8": "○",
-      // "9": "○",
-      // "10": "○"
     },
-    "all-outputs":false 
+    "all-outputs": false
   },
 
   "niri/window": {
     "format": "{title}",
-    "max-length": 25,
+    "max-length": 40,
     "icon": true,
-    "icon-size": 14,
+    "icon-size": 15,
     "separate-outputs": true
   },
 
-  "niri/language": {
-    "format": "{short}",
-    "tooltip": true,
-    "tooltip-format": "{long}"
+  "custom/cava": {
+    "exec": "~/.config/waybar/scripts/cava.sh",
+    "format": "{}",
+    "tooltip": false
+    // streaming script: no interval — each emitted line is an update
   },
 
   "clock": {
-    "format": "{:%H:%M}",
-    "format-alt": "{:%a %d %b}",
+    "format": "{:%a %d %b  %H:%M}",
+    "format-alt": "{:%H:%M}",
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
       "mode": "month",
       "format": {
-        "months": "<span color='#abb2bf'><b>{}</b></span>",
-        "days": "<span color='#abb2bf'>{}</span>",
-        "weekdays": "<span color='#61afef'><b>{}</b></span>",
-        "today": "<span color='#e06c75'><b><u>{}</u></b></span>"
+        "months": "<span color='#e6e1f0'><b>{}</b></span>",
+        "days": "<span color='#e6e1f0'>{}</span>",
+        "weekdays": "<span color='#9d7cd8'><b>{}</b></span>",
+        "today": "<span color='#eb6f92'><b><u>{}</u></b></span>"
       }
     }
   },
 
-  "tray": {
-    "icon-size": 18,
-    "spacing": 14,
-    "show-passive-items": true
+  "custom/rex-server": {
+    "exec": "~/.config/waybar/scripts/rex-status.py server",
+    "return-type": "json",
+    "interval": 10
+  },
+
+  "custom/rex-sessions": {
+    "exec": "~/.config/waybar/scripts/rex-status.py sessions",
+    "return-type": "json",
+    "interval": 10
+  },
+
+  "custom/rex-clients": {
+    "exec": "~/.config/waybar/scripts/rex-status.py clients",
+    "return-type": "json",
+    "interval": 10
+  },
+
+  "cpu": {
+    "format": "󰒠 {usage}%",
+    "interval": 3
+  },
+
+  "memory": {
+    "format": "󰍛 {percentage}%",
+    "interval": 3
+  },
+
+  "custom/notifications": {
+    "exec": "~/.config/waybar/scripts/notifications.sh",
+    "return-type": "json",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw"
   },
 
   "pulseaudio": {
-    "format": "{icon}",
-    "format-muted": "󰖁",
+    "format": "{icon} {volume}%",
+    "format-muted": "󰖁 {volume}%",
     "format-icons": {
       "headphone": "󰋋",
       "headset": "󰋎",
@@ -88,6 +124,18 @@
     "interval": 5
   },
 
+  "niri/language": {
+    "format": "{short}",
+    "tooltip": true,
+    "tooltip-format": "{long}"
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8,
+    "show-passive-items": true
+  },
+
   "custom/theme": {
     "format": "{}",
     "return-type": "json",
@@ -95,5 +143,11 @@
     "on-click": "~/.config/waybar/scripts/theme-switcher.sh --next && pkill -SIGRTMIN+10 waybar",
     "signal": 10,
     "interval": "once"
+  },
+
+  "custom/power": {
+    "format": "󰐥",
+    "tooltip": false,
+    "on-click": "wlogout"
   }
 }

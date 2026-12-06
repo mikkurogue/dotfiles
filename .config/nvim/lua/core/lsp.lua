@@ -74,6 +74,12 @@ v.lsp.config('tsc', {
   root_markers = { 'tsconfig.json', 'jsconfig.json', 'package.json', '.git' },
 })
 
+v.lsp.config['crates'] = {
+  cmd = { "crates-lsp" },
+  filetypes = {'toml'},
+  root_markers = {'Cargo.toml'}
+}
+
 
 local lsps = {
   'rust_analyzer',
@@ -90,7 +96,8 @@ local lsps = {
   'oxlint',
   'vue_ls',
   'bash-language-server',
-  'emmet_language_server'
+  'emmet_language_server',
+  'crates'
 }
 
 v.lsp.enable(lsps)

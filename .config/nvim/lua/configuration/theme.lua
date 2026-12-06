@@ -25,5 +25,17 @@ return  {
 {
   "rebelot/kanagawa.nvim",
   theme = "wave"
+},
+{
+  "mikkurogue/wisteria-nvim",
+  lazy = false,
+  priority = 1000,
+  opts = {
+    transparent = false,
+    terminal_colors = true
+  },
+  config = function(_, opts) 
+    require("wisteria").setup(opts)
+  end
 }
 }

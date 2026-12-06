@@ -1,4 +1,4 @@
-/* OneDark Pro - Sleek Island Theme */
+/* OneDark Pro — Classic Full-Width Bar */
 @define-color bg        #282c34;
 @define-color bg-dark   #21252b;
 @define-color bg-darker #1b1f23;
@@ -19,103 +19,182 @@
 @define-color red       #e06c75;
 @define-color magenta   #c678dd;
 
+/* OpenMono Nerd ships only Regular (400) + Bold (700).
+   Anything in between makes Pango fake it or snap to bold — stick to 400/700. */
 * {
-  font-family: "CaskaydiaCove Nerd Font", "Inter", sans-serif;
+  font-family: "OpenMono Nerd", "Noto Sans Mono", sans-serif;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 400;
   min-height: 0;
   padding: 0;
   margin: 0;
 }
 
 window#waybar {
-  background: transparent;
+  background: alpha(@bg, 0.94);
   color: @fg;
+  border-bottom: 1px solid alpha(@border, 0.75);
 }
 
-/* ══════════════════════════════════════════════════════
-   CENTER BOX - Creates the island effect
-   ══════════════════════════════════════════════════════ */
-.modules-center {
-  background: alpha(@bg, 0.78);
+tooltip {
+  background: alpha(@bg-dark, 0.97);
   border: 1px solid @border;
-  border-radius: 14px;
-  padding: 4px 8px;
-  margin: 0;
-}
-
-/* ══════════════════════════════════════════════════════
-   LEFT SECTION - Window & Language
-   ══════════════════════════════════════════════════════ */
-#window {
-  color: @fg;
-  padding: 4px 12px;
-  margin-right: 2px;
-  border-radius: 10px;
-  background: transparent;
-}
-
-#window.empty {
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  min-width: 0;
-}
-
-#language {
-  color: @fg;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  margin-right: 6px;
   border-radius: 8px;
-  background: alpha(@surface, 0.72);
+  padding: 8px 12px;
+}
+
+tooltip label {
+  color: @fg;
 }
 
 /* ══════════════════════════════════════════════════════
-   CENTER SECTION - Workspaces (Main Focus)
+   WORKSPACES — metric-matched dots (○ inactive / ● active)
    ══════════════════════════════════════════════════════ */
 #workspaces {
-  background: alpha(@surface, 0.72);
-  border-radius: 12px;
-  padding: 2px 2px;
-  margin: 0 8px;
+  background: transparent;
+  padding: 0 2px;
 }
 
 #workspaces button {
-  padding: 0 4px;
-  margin: 0;
-  color: @fg-dim;
-  background: transparent;
+  padding: 0 7px; /* symmetric padding → pill hugs the glyph, always centered */
+  margin: 5px 2px;
+  min-width: 0;
+  min-height: 24px;
+  border-radius: 6px;
   border: none;
-  border-radius: 8px;
-  min-width: 26px;
-  min-height: 26px;
+  background: transparent;
+  color: @fg-dimmer;
+}
+
+#workspaces button label {
+  font-size: 13px;
+  padding: 0;
+  margin: 0;
+  /* glyph sits off-center? nudge it: margin-bottom: 1px */
 }
 
 #workspaces button.active {
   color: @accent;
-  background: alpha(@accent-2, 0.25);
-}
-
-#workspaces button:hover {
-  color: @fg;
-  background: alpha(@surface-l, 0.65);
+  background: alpha(@accent, 0.15);
 }
 
 #workspaces button.urgent {
   color: @red;
-  background: alpha(@red, 0.15);
+  background: alpha(@red, 0.16);
+}
+
+#workspaces button:hover {
+  color: @fg;
+  background: alpha(@surface-l, 0.55);
 }
 
 /* ══════════════════════════════════════════════════════
-   RIGHT SECTION - Tray, Clock, Power
+   LEFT — window title & audio visualizer
    ══════════════════════════════════════════════════════ */
+#window {
+  color: @fg-dim;
+  padding: 0 12px;
+}
+
+#window.empty {
+  padding: 0;
+}
+
+#custom-cava {
+  color: alpha(@accent, 0.75);
+  font-size: 11px;
+  padding: 0 10px;
+}
+
+/* ══════════════════════════════════════════════════════
+   CENTER — clock
+   ══════════════════════════════════════════════════════ */
+#clock {
+  color: @fg;
+  font-weight: 700;
+  padding: 0 14px;
+}
+
+/* ══════════════════════════════════════════════════════
+   RIGHT — rex, system, notifications, audio, net, tray
+   ══════════════════════════════════════════════════════ */
+#custom-rex-server {
+  padding: 0 9px;
+}
+
+#custom-rex-server.online {
+  color: @green;
+}
+
+#custom-rex-server.offline {
+  color: @fg-dimmer;
+}
+
+#custom-rex-sessions {
+  color: @accent-2;
+  padding: 0 9px;
+}
+
+#custom-rex-sessions.offline {
+  color: @fg-dimmer;
+}
+
+#custom-rex-clients {
+  color: @accent;
+  padding: 0 9px;
+}
+
+#custom-rex-clients.offline {
+  color: @fg-dimmer;
+}
+
+#cpu,
+#memory {
+  color: @fg-dim;
+  padding: 0 9px;
+}
+
+#custom-notifications {
+  padding: 0 10px;
+}
+
+#custom-notifications.empty {
+  color: @fg-dim;
+}
+
+#custom-notifications.active {
+  color: @yellow;
+}
+
+#custom-notifications.dnd {
+  color: @fg-dimmer;
+}
+
+#pulseaudio {
+  color: @fg;
+  padding: 0 9px;
+}
+
+#pulseaudio.muted {
+  color: @fg-dim;
+}
+
+#network {
+  color: @fg;
+  padding: 0 9px;
+}
+
+#network.disconnected {
+  color: @red;
+}
+
+#language {
+  color: @fg-dim;
+  padding: 0 9px;
+}
+
 #tray {
-  padding: 4px 14px;
-  margin-left: 6px;
-  border-radius: 8px;
-  background: transparent;
+  padding: 0 10px;
 }
 
 #tray > .passive {
@@ -126,108 +205,40 @@ window#waybar {
   -gtk-icon-effect: highlight;
 }
 
-#tray menu {
-  background: alpha(@bg, 0.9);
-  border: 1px solid @border;
-  border-radius: 8px;
-}
-
-#clock {
-  color: @fg;
-  font-weight: 600;
-  padding: 4px 12px;
-  margin-left: 2px;
-  border-radius: 8px;
-  background: transparent;
-}
-
-#clock:hover {
-  background: alpha(@surface, 0.72);
+#custom-theme {
+  color: @magenta;
+  padding: 0 10px;
 }
 
 #custom-power {
   color: @fg-dim;
-  font-size: 14px;
-  padding: 4px 10px;
-  margin-left: 2px;
-  border-radius: 8px;
-  background: transparent;
+  padding: 0 10px;
+}
+
+/* hover pills for interactive modules */
+#custom-rex-server:hover,
+#custom-rex-sessions:hover,
+#custom-rex-clients:hover,
+#cpu:hover,
+#memory:hover,
+#custom-notifications:hover,
+#pulseaudio:hover,
+#network:hover,
+#language:hover,
+#custom-theme:hover,
+#window:hover {
+  color: @fg;
+  background: alpha(@surface-l, 0.55);
+  border-radius: 10px;
 }
 
 #custom-power:hover {
   color: @red;
   background: alpha(@red, 0.15);
+  border-radius: 10px;
 }
 
-/* ══════════════════════════════════════════════════════
-   PULSEAUDIO
-   ══════════════════════════════════════════════════════ */
-#pulseaudio {
-  color: @fg;
-  font-size: 16px;
-  padding: 4px 10px;
-  margin-left: 2px;
-  border-radius: 8px;
-  background: transparent;
-}
-
-#pulseaudio.muted {
-  color: @fg-dim;
-}
-
-#pulseaudio:hover {
-  color: @accent;
-  background: alpha(@surface, 0.72);
-}
-
-/* ══════════════════════════════════════════════════════
-   NETWORK
-   ══════════════════════════════════════════════════════ */
-#network {
-  color: @fg;
-  font-size: 16px;
-  padding: 4px 10px;
-  margin-left: 2px;
-  border-radius: 8px;
-  background: transparent;
-}
-
-#network.disconnected {
-  color: @red;
-}
-
-#network:hover {
-  color: @accent;
-  background: alpha(@surface, 0.72);
-}
-
-/* ══════════════════════════════════════════════════════
-   THEME SWITCHER
-   ══════════════════════════════════════════════════════ */
-#custom-theme {
-  color: @magenta;
-  font-size: 14px;
-  padding: 4px 10px;
-  margin-right: 2px;
-  border-radius: 8px;
-  background: transparent;
-}
-
-#custom-theme:hover {
-  color: @accent;
-  background: alpha(@surface, 0.72);
-}
-
-/* ══════════════════════════════════════════════════════
-   TOOLTIPS
-   ══════════════════════════════════════════════════════ */
-tooltip {
-  background: alpha(@bg, 0.9);
-  border: 1px solid @border;
-  border-radius: 8px;
-  padding: 8px 12px;
-}
-
-tooltip label {
-  color: @fg;
+#tray:hover {
+  background: alpha(@surface-l, 0.55);
+  border-radius: 10px;
 }

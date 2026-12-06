@@ -1,74 +1,165 @@
 {
   "reload_style_on_change": true,
-  "layer": "bottom",
   "position": "top",
-  "spacing": 8,
-  "height": 32,
-  "margin-top": 6,
-  "margin-left": 10,
-  "margin-right": 10,
+  "height": 34,
+  "spacing": 0,
 
-  "modules-left": ["hyprland/workspaces", "niri/workspaces"],
-  "modules-center": ["hyprland/window", "niri/window"],
-  "modules-right": ["custom/theme", "pulseaudio", "network", "hyprland/language", "niri/language", "tray", "clock"],
-
-  "hyprland/window": {
-    "format": "{title}",
-    "max-length": 50,
-    "icon": true,
-   },
+  // Generic config: niri + hyprland modules are both listed; only the
+  // modules matching the running compositor produce output.
+  "modules-left": ["niri/workspaces", "hyprland/workspaces", "niri/window", "hyprland/window", "custom/cava"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "custom/rex-server",
+    "custom/rex-sessions",
+    "custom/rex-clients",
+    "cpu",
+    "memory",
+    "custom/notifications",
+    "pulseaudio",
+    "network",
+    "niri/language",
+    "hyprland/language",
+    "tray",
+    "custom/theme",
+    "custom/power"
+  ],
 
   "niri/workspaces": {
-    "format": "{name}"
-  },
-
-  "niri/window": {
-    "format": "{title}",
-    "max-length": 50
-  },
-
-  "niri/language": {
-    "format": "{}"
+    "on-click": "activate",
+    "on-scroll-up": "niri msg action focus-workspace-up",
+    "on-scroll-down": "niri msg action focus-workspace-down",
+    "format": "{icon}",
+    "format-icons": {
+      "active": "●",
+      "default": "○"
+    },
+    "all-outputs": false
   },
 
   "hyprland/workspaces": {
     "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace e-1",
+    "on-scroll-down": "hyprctl dispatch workspace e+1",
     "format": "{icon}",
-    "icon": " ",
-    "active-only": false,
+    "format-icons": {
+      "active": "●",
+      "default": "○"
+    },
     "all-outputs": true
+  },
+
+  "niri/window": {
+    "format": "{title}",
+    "max-length": 40,
+    "icon": true,
+    "icon-size": 15,
+    "separate-outputs": true
+  },
+
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 40,
+    "icon": true,
+    "icon-size": 15,
+    "separate-outputs": true
+  },
+
+  "custom/cava": {
+    "exec": "~/.config/waybar/scripts/cava.sh",
+    "format": "{}",
+    "tooltip": false
+    // streaming script: no interval — each emitted line is an update
   },
 
   "clock": {
     "format": "{:%a %d %b  %H:%M}",
+    "format-alt": "{:%H:%M}",
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
       "mode": "month",
       "format": {
-        "months": "<span color='#cdd6f4'><b>{}</b></span>",
-        "days": "<span color='#cdd6f4'>{}</span>",
-        "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
-        "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+        "months": "<span color='#e6e1f0'><b>{}</b></span>",
+        "days": "<span color='#e6e1f0'>{}</span>",
+        "weekdays": "<span color='#9d7cd8'><b>{}</b></span>",
+        "today": "<span color='#eb6f92'><b><u>{}</u></b></span>"
       }
     }
   },
 
+  "custom/rex-server": {
+    "exec": "~/.config/waybar/scripts/rex-status.py server",
+    "return-type": "json",
+    "interval": 10
+  },
+
+  "custom/rex-sessions": {
+    "exec": "~/.config/waybar/scripts/rex-status.py sessions",
+    "return-type": "json",
+    "interval": 10
+  },
+
+  "custom/rex-clients": {
+    "exec": "~/.config/waybar/scripts/rex-status.py clients",
+    "return-type": "json",
+    "interval": 10
+  },
+
+  "cpu": {
+    "format": "󰒠 {usage}%",
+    "interval": 3
+  },
+
+  "memory": {
+    "format": "󰍛 {percentage}%",
+    "interval": 3
+  },
+
+  "custom/notifications": {
+    "exec": "~/.config/waybar/scripts/notifications.sh",
+    "return-type": "json",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰖁 {volume}%",
+    "format-icons": {
+      "headphone": "󰋋",
+      "headset": "󰋎",
+      "default": ["󰕿", "󰖀", "󰕾", "󱄠"]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "tooltip-format": "{desc}\n{volume}%"
+  },
+
   "network": {
     "format-ethernet": "󰈀",
-    "format-wifi": "󰖩 {essid}",
+    "format-wifi": "󰖩",
     "format-disconnected": "󰖪",
-    "tooltip-format-ethernet": "󰈀 {ipaddr}/{cidr}",
-    "tooltip-format-wifi": "󰖩 {signalStrength}%"
+    "tooltip-format-ethernet": "󰈀 {ipaddr}/{cidr}\n󰕒 {bandwidthUpBytes} 󰇚 {bandwidthDownBytes}",
+    "tooltip-format-wifi": "󰖩 {essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "interval": 5
+  },
+
+  "niri/language": {
+    "format": "{short}",
+    "tooltip": true,
+    "tooltip-format": "{long}"
   },
 
   "hyprland/language": {
-    "format": "{}",
+    "format": "{short}",
+    "tooltip": true,
+    "tooltip-format": "{long}"
   },
 
   "tray": {
     "icon-size": 16,
-    "spacing": 10,
-    "show-passive-items": true,
+    "spacing": 8,
+    "show-passive-items": true
   },
 
   "custom/theme": {
@@ -80,20 +171,9 @@
     "interval": "once"
   },
 
-  "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰖁 {volume}%",
-    "format-icons": {
-      "headphone": "󰋋",
-      "hands-free": "󰋎",
-      "headset": "󰋎",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": ["", "", ""]
-    },
-    "scroll-step": 5,
-    "on-click": "pavucontrol",
-    "tooltip-format": "{desc}\n{volume}%"
+  "custom/power": {
+    "format": "󰐥",
+    "tooltip": false,
+    "on-click": "wlogout"
   }
 }

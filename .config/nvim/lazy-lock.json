@@ -31,5 +31,6 @@
   "tree-sitter-manager.nvim": { "branch": "main", "commit": "05c2328f1ffd84f1944f9ff9aeb0d5032c6e5c1e" },
   "trouble.nvim": { "branch": "main", "commit": "bd67efe408d4816e25e8491cc5ad4088e708a69a" },
   "vclib.nvim": { "branch": "main", "commit": "c83945c63dc0c5c8687ba0eff5a40af1f8bf6002" },
-  "vcsigns.nvim": { "branch": "main", "commit": "945608a08f1a83a2dc5cdd6d874de48a1d609c73" }
+  "vcsigns.nvim": { "branch": "main", "commit": "945608a08f1a83a2dc5cdd6d874de48a1d609c73" },
+  "wisteria-nvim": { "branch": "master", "commit": "608795f1bb1f7dad934724a53414629bfe1b2a4c" }
 }
