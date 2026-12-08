@@ -8,6 +8,9 @@
   "modules-left": ["niri/workspaces", "niri/window", "custom/cava"],
   "modules-center": ["clock"],
   "modules-right": [
+    "custom/nvim",
+    "custom/claude",
+    "custom/opencode",
     "custom/rex-server",
     "custom/rex-sessions",
     "custom/rex-clients",
@@ -64,6 +67,24 @@
         "today": "<span color='#eb6f92'><b><u>{}</u></b></span>"
       }
     }
+  },
+
+  "custom/nvim": {
+    "exec": "~/.config/waybar/scripts/dev-status.py nvim",
+    "return-type": "json",
+    "interval": 3
+  },
+
+  "custom/claude": {
+    "exec": "~/.config/waybar/scripts/dev-status.py claude",
+    "return-type": "json",
+    "interval": 3
+  },
+
+  "custom/opencode": {
+    "exec": "~/.config/waybar/scripts/dev-status.py opencode",
+    "return-type": "json",
+    "interval": 3
   },
 
   "custom/rex-server": {

@@ -148,6 +148,39 @@ tooltip label {
   color: @fg-dimmer;
 }
 
+/* ── dev tools: neovim / claude code / opencode pills ── */
+#custom-nvim,
+#custom-claude,
+#custom-opencode {
+  margin: 6px 3px;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+
+#custom-nvim {
+  color: @green;
+  background: alpha(@green, 0.12);
+  border: 1px solid alpha(@green, 0.25);
+}
+
+#custom-claude {
+  color: @orange;
+  background: alpha(@orange, 0.12);
+  border: 1px solid alpha(@orange, 0.25);
+}
+
+#custom-claude.busy {
+  color: @yellow;
+  background: alpha(@yellow, 0.16);
+  border: 1px solid alpha(@yellow, 0.45);
+}
+
+#custom-opencode {
+  color: @accent-2;
+  background: alpha(@accent-2, 0.12);
+  border: 1px solid alpha(@accent-2, 0.25);
+}
+
 #cpu,
 #memory {
   color: @fg-dim;
