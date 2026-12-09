@@ -80,6 +80,11 @@ v.lsp.config['crates'] = {
   root_markers = {'Cargo.toml'}
 }
 
+v.lsp.config('zzls', {
+  cmd = { 'zzls', 'server' },
+  filetypes = {'zig'}
+})
+
 
 local lsps = {
   'rust_analyzer',
@@ -97,7 +102,8 @@ local lsps = {
   'vue_ls',
   'bash-language-server',
   'emmet_language_server',
-  'crates'
+  'crates',
+  'zzls'
 }
 
 v.lsp.enable(lsps)

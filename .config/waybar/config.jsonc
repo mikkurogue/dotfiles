@@ -12,6 +12,8 @@
     "custom/nvim",
     "custom/claude",
     "custom/opencode",
+    "custom/lazygit",
+    "custom/repo",
     "custom/rex-server",
     "custom/rex-sessions",
     "custom/rex-clients",
@@ -103,6 +105,18 @@
 
   "custom/opencode": {
     "exec": "~/.config/waybar/scripts/dev-status.py opencode",
+    "return-type": "json",
+    "interval": 3
+  },
+
+  "custom/lazygit": {
+    "exec": "~/.config/waybar/scripts/dev-status.py lazygit",
+    "return-type": "json",
+    "interval": 3
+  },
+
+  "custom/repo": {
+    "exec": "~/.config/waybar/scripts/dev-status.py repo",
     "return-type": "json",
     "interval": 3
   },

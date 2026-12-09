@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Dev-tool status modules for waybar: neovim, claude code, opencode.
+"""Dev-tool status modules for waybar: neovim, claude code, opencode,
+lazygit, and the git/jj repos your terminals are sitting in.
 
-Usage: dev-status.py [nvim|claude|opencode]
+Usage: dev-status.py [nvim|claude|opencode|lazygit|repo]
 
 Each module prints empty text (waybar hides it) when nothing is running.
 Text shows the single instance's dir/session, or the newest one plus "+N".
@@ -19,7 +20,11 @@ ICONS = {
     "nvim": "",  # nf-linux-neovim
     "claude": "\uec82",  # Claude logo
     "opencode": "",  # nf-oct-terminal
+    "lazygit": "\U000f02a2",  # nf-md-git
+    "git": "",  # nf-dev-git_branch
+    "jj": "\U000f00c0",  # nf-md-bookmark
 }
+SHELLS = ("fish", "zsh", "bash", "nu", "sh", "dash", "xonsh", "elvish")
 MAX_LABEL = 22
 HOME = os.path.expanduser("~")
 
@@ -335,7 +340,241 @@ def opencode():
     emit(text, "\n".join(lines), "running")
 
 
+# ── git / jj ─────────────────────────────────────────────────────────────
+
+
+def run(argv, timeout=1.0):
+    try:
+        r = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+        return r.stdout if r.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def repo_root(path):
+    """(root, kind) of the repo containing path; jj wins over a colocated git."""
+    cur = path
+    while True:
+        if os.path.isdir(os.path.join(cur, ".jj")):
+            return cur, "jj"
+        if os.path.exists(os.path.join(cur, ".git")):
+            return cur, "git"
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            return None, None
+        cur = parent
+
+
+JJ_TEMPLATE = (
+    'if(current_working_copy, "@", "b") ++ "\\t" ++ change_id.shortest(8) ++ "\\t"'
+    ' ++ commit_id.short(8) ++ "\\t" ++ bookmarks.map(|b| b.name()).join(" ") ++ "\\t"'
+    ' ++ if(empty, "empty") ++ "\\t" ++ if(conflict, "conflict") ++ "\\t"'
+    ' ++ description.first_line() ++ "\\n"'
+)
+
+
+def jj_info(root):
+    """@'s change/commit ids, and the nearest bookmark at or below it.
+
+    --ignore-working-copy: never snapshot or take the working-copy lock from a
+    status bar poll; the ids of @ are stable either way.
+    """
+    out = run(["jj", "-R", root, "--ignore-working-copy", "--no-pager", "--color=never",
+               "log", "--no-graph", "-r", "@ | heads(::@ & bookmarks())", "-T", JJ_TEMPLATE])
+    if out is None:
+        return None
+    info = {"kind": "jj"}
+    for line in out.splitlines():
+        f = (line.split("\t", 6) + [""] * 7)[:7]
+        if f[0] == "@":
+            info.update(change=f[1], commit=f[2], empty=bool(f[4]),
+                        conflict=bool(f[5]), desc=f[6])
+            if f[3]:
+                info["bookmark"], info["on_bookmark"] = f[3], True
+        elif "bookmark" not in info and f[3]:
+            info["bookmark"], info["on_bookmark"] = f[3], False
+    return info if "change" in info else None
+
+
+def git_info(root):
+    """Branch (or detached sha), ahead/behind, changed-file count."""
+    out = run(["git", "-C", root, "--no-optional-locks", "status",
+               "--porcelain=v2", "--branch"])
+    if out is None:
+        return None
+    info = {"kind": "git", "dirty": 0}
+    for line in out.splitlines():
+        if line.startswith("# branch.oid "):
+            info["commit"] = line.split()[2][:8]
+        elif line.startswith("# branch.head "):
+            head = line.split(" ", 2)[2]
+            if head != "(detached)":
+                info["branch"] = head
+        elif line.startswith("# branch.ab "):
+            a, b = line.split()[2:4]
+            info["ahead"], info["behind"] = int(a), -int(b)
+        elif not line.startswith("#"):
+            info["dirty"] += 1
+    return info
+
+
+def vcs_info(root, kind):
+    info = jj_info(root) if kind == "jj" else git_info(root)
+    if info:
+        info["root"] = root
+    return info
+
+
+def ref_label(info):
+    """Short ref for the bar: bookmark/branch, else the change/commit id."""
+    if info["kind"] == "jj":
+        if info.get("bookmark"):
+            b = info["bookmark"].split()[0]
+            return b if info["on_bookmark"] else b + "+"
+        return info["change"]
+    return info.get("branch") or info.get("commit", "?")
+
+
+def ref_lines(info, indent="      "):
+    """Tooltip detail lines for one repo."""
+    lines = []
+    if info["kind"] == "jj":
+        rev = "@ {}  {}".format(info["change"], info["commit"])
+        flags = [f for f in ("empty", "conflict") if info.get(f)]
+        if flags:
+            rev += "  ({})".format(", ".join(flags))
+        lines.append("{}{} {}".format(indent, ICONS["jj"], esc(info.get("bookmark") or "(no bookmark)")
+                                      + ("" if info.get("on_bookmark") or not info.get("bookmark") else " <i>(ancestor)</i>")))
+        lines.append("{}󰜘 {}".format(indent, esc(rev)))
+        lines.append("{}<i>{}</i>".format(indent, esc(short(info.get("desc") or "(no description set)", 60))))
+    else:
+        ref = info.get("branch") or "(detached)"
+        extra = []
+        if info.get("ahead"):
+            extra.append("↑{}".format(info["ahead"]))
+        if info.get("behind"):
+            extra.append("↓{}".format(info["behind"]))
+        lines.append("{}{} {}  {}{}".format(indent, ICONS["git"], esc(ref), info.get("commit", ""),
+                                            "  " + " ".join(extra) if extra else ""))
+        lines.append("{}{}".format(indent, "clean" if not info["dirty"] else
+                                   "{} changed file{}".format(info["dirty"], "" if info["dirty"] == 1 else "s")))
+    return lines
+
+
+def repos_for(cwds):
+    """[(info, [cwd, ...])] in first-seen order, one entry per repo root."""
+    by_root = {}
+    for cwd in cwds:
+        root, kind = repo_root(cwd)
+        if not root:
+            continue
+        if root not in by_root:
+            by_root[root] = (kind, [])
+        by_root[root][1].append(cwd)
+    out = []
+    for root, (kind, where) in by_root.items():
+        info = vcs_info(root, kind)
+        if info:
+            out.append((info, where))
+    return out
+
+
+def repo_label(info):
+    return "{}  {}".format(short(base(info["root"]), 16), short(ref_label(info), 20))
+
+
+def repo_class(repos):
+    for info, _ in repos:
+        if info.get("conflict"):
+            return "conflict"
+    for info, _ in repos:
+        if info.get("dirty") or (info["kind"] == "jj" and not info.get("empty")):
+            return "dirty"
+    return "clean"
+
+
+# ── lazygit ──────────────────────────────────────────────────────────────
+
+
+def is_lazygit(argv):
+    return base(argv[0]) == "lazygit"
+
+
+def lazygit():
+    table = procs()
+    cwds = [c for c in (cwd_of(p) for p in sorted(find(table, is_lazygit), reverse=True)) if c]
+    if not cwds:
+        return emit()
+    repos = repos_for(cwds)
+    lines = ["<b>Lazygit ({})</b>".format(len(cwds))]
+    for info, where in repos:
+        lines.append("  {} <b>{}</b>".format(ICONS["lazygit"], esc(tilde(info["root"]))))
+        lines += ref_lines(info)
+    if repos:
+        label = repo_label(repos[0][0]) + (" +{}".format(len(repos) - 1) if len(repos) > 1 else "")
+    else:
+        label = short(base(cwds[0]))
+    emit("{} {}".format(ICONS["lazygit"], esc(label)), "\n".join(lines), "running")
+
+
+# ── terminal repos ───────────────────────────────────────────────────────
+
+
+def tty_of(pid):
+    try:
+        t = os.readlink("/proc/{}/fd/0".format(pid))
+    except OSError:
+        return None
+    return t if t.startswith("/dev/pts/") else None
+
+
+def tty_activity(tty):
+    """Last input/output time on a pty: the kernel bumps its atime/mtime."""
+    try:
+        st = os.stat(tty)
+        return max(st.st_atime, st.st_mtime)
+    except OSError:
+        return 0
+
+
+def repo():
+    """Repos that interactive terminal shells are cd'd into.
+
+    One shell per pty (the outermost), most recently active terminal first,
+    so the bar label follows whichever terminal you last typed in.
+    """
+    table = procs()
+    is_shell = lambda argv: base(argv[0].lstrip("-")) in SHELLS
+    shells = {}
+    for pid in find(table, is_shell):
+        tty = tty_of(pid)
+        if tty and tty not in shells:
+            cwd = cwd_of(pid)
+            if cwd:
+                shells[tty] = cwd
+    order = sorted(shells, key=tty_activity, reverse=True)
+    repos = repos_for([shells[t] for t in order])
+    if not repos:
+        return emit()
+
+    lines = ["<b>Terminal repos ({})</b>".format(len(repos))]
+    for info, where in repos:
+        icon = ICONS["jj"] if info["kind"] == "jj" else ICONS["git"]
+        lines.append("")
+        lines.append("{} <b>{}</b>  <i>{}</i>".format(icon, esc(base(info["root"])), info["kind"]))
+        lines.append("      󰉋 {}".format(esc(tilde(info["root"]))))
+        lines += ref_lines(info)
+        if len(where) > 1:
+            lines.append("      {} terminals here".format(len(where)))
+
+    first = repos[0][0]
+    icon = ICONS["jj"] if first["kind"] == "jj" else ICONS["git"]
+    label = repo_label(first) + (" +{}".format(len(repos) - 1) if len(repos) > 1 else "")
+    emit("{} {}".format(icon, esc(label)), "\n".join(lines), repo_class(repos))
+
+
 if __name__ == "__main__":
-    {"nvim": nvim, "claude": claude, "opencode": opencode}.get(
+    {"nvim": nvim, "claude": claude, "opencode": opencode,
+     "lazygit": lazygit, "repo": repo}.get(
         sys.argv[1] if len(sys.argv) > 1 else "nvim", nvim
     )()

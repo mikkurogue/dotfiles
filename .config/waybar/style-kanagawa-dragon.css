@@ -151,7 +151,9 @@ tooltip label {
 /* ── dev tools: neovim / claude code / opencode pills ── */
 #custom-nvim,
 #custom-claude,
-#custom-opencode {
+#custom-opencode,
+#custom-lazygit,
+#custom-repo {
   margin: 6px 3px;
   padding: 0 10px;
   border-radius: 8px;
@@ -179,6 +181,31 @@ tooltip label {
   color: @accent-2;
   background: alpha(@accent-2, 0.12);
   border: 1px solid alpha(@accent-2, 0.25);
+}
+
+#custom-lazygit {
+  color: @red;
+  background: alpha(@red, 0.12);
+  border: 1px solid alpha(@red, 0.25);
+}
+
+/* terminal repo: clean → accent, uncommitted work → yellow, conflict → red */
+#custom-repo {
+  color: @accent;
+  background: alpha(@accent, 0.12);
+  border: 1px solid alpha(@accent, 0.25);
+}
+
+#custom-repo.dirty {
+  color: @yellow;
+  background: alpha(@yellow, 0.12);
+  border: 1px solid alpha(@yellow, 0.3);
+}
+
+#custom-repo.conflict {
+  color: @red;
+  background: alpha(@red, 0.16);
+  border: 1px solid alpha(@red, 0.45);
 }
 
 #cpu,
