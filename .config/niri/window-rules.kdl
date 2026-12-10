@@ -28,10 +28,10 @@ window-rule {
     open-on-output "DP-2"
 }
 
-// Battle.net launcher - launched via Faugus/umu, so its app-id is the generic
-// "steam_app_default". Match the title so other umu games aren't affected.
+// Battle.net launcher - launched via Faugus/umu, so its app-id is
+// "steam_app_faugus<hash>". The title is "Battle.net Login" first, then "Battle.net".
 window-rule {
-    match app-id=r#"^steam_app_default$"# title=r#"^Battle\.net$"#
+    match app-id=r#"^steam_app_faugus"# title=r#"^Battle\.net"#
     open-fullscreen false
     default-column-width { proportion 1.0; }
 }
@@ -40,6 +40,7 @@ window-rule {
 window-rule {
     match app-id=r#"^steam_app_"#
     exclude app-id=r#"^steam_app_default$"#
+    exclude app-id=r#"^steam_app_faugus"# title=r#"^Battle\.net"#
     open-fullscreen true
 }
 
@@ -111,6 +112,24 @@ window-rule {
 window-rule {
     geometry-corner-radius 16
     clip-to-geometry true
+}
+
+// xembedsniproxy bridges XEmbed tray icons (Wine/Battle.net) to the SNI tray,
+// but shows up as an empty X11 window through xwayland-satellite. Hide it.
+// Kept after the global blur/corner rules so these settings win.
+window-rule {
+    match app-id=r#"^xembedsniproxy$"#
+    open-floating true
+    open-focused false
+    opacity 0.0
+    focus-ring { off; }
+    border { off; }
+    shadow { off; }
+    max-width 1
+    max-height 1
+    background-effect {
+        blur false
+    }
 }
 
 // Apply compositor blur to Waybar and its popups.
