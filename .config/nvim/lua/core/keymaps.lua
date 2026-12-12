@@ -22,7 +22,13 @@ v.keymap.set("n", "<leader>k", 'Qk', {remap = false, desc = "Add a cursor above 
 v.keymap.set("n", "<leader>lf", v.lsp.buf.format)
 
 -- lsp keymaps (gd, gD, gr, gi handled by Peekr — see configuration/peekr.lua)
-v.keymap.set("n", "K", v.lsp.buf.hover)
+v.keymap.set("n", "K", function ()
+  v.lsp.buf.hover({
+    border = "rounded",
+    max_width = 400,
+    max_height = 200,
+  })
+end)
 v.keymap.set("n", "<C-k>", v.lsp.buf.signature_help)
 v.keymap.set("n", "<leader>rn", v.lsp.buf.rename)
 -- both leader ca and la for code action cause i use la but i should use ca

@@ -209,7 +209,7 @@ tooltip label {
 }
 
 #cpu,
-#memory {
+#custom-memory {
   color: @fg-dim;
   padding: 0 9px;
 }
@@ -280,7 +280,7 @@ tooltip label {
 #custom-rex-sessions:hover,
 #custom-rex-clients:hover,
 #cpu:hover,
-#memory:hover,
+#custom-memory:hover,
 #custom-notifications:hover,
 #pulseaudio:hover,
 #network:hover,

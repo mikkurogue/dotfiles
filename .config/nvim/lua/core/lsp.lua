@@ -1,5 +1,4 @@
 local v = vim
-
 -- LSP configurations
 
 local function on_lsp_exit(code, signal, client_id)

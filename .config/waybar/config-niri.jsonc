@@ -17,7 +17,7 @@
     "custom/rex-sessions",
     "custom/rex-clients",
     "cpu",
-    "memory",
+    "custom/memory",
     "custom/notifications",
     "pulseaudio",
     "network",
@@ -124,8 +124,9 @@
     "interval": 3
   },
 
-  "memory": {
-    "format": "󰍛 {percentage}%",
+  "custom/memory": {
+    "exec": "~/.config/waybar/scripts/memory.sh",
+    "return-type": "json",
     "interval": 3
   },
 
