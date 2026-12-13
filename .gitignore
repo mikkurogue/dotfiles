@@ -26,6 +26,6 @@ Thumbs.db
 .config/fish/completions/copilot.fish
 
 # zsh syntax highligher let people do it themselves
-zsh/
+/zsh/
 
 .config/jj/repos/

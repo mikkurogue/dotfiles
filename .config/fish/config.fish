@@ -40,6 +40,29 @@ set -gx  NX_TUI false
 
 # export NX_TUI=false
 # set -gx VITE_PLUS_NODE_VERSION 25.8.1
+# OS icon for starship (the os module is disabled; see starship.toml)
+if not set -q STARSHIP_OS_ICON
+    set -l id
+    if test (uname) = Darwin
+        set id macos
+    else if test -r /etc/os-release
+        set id (string replace -r '^ID=' '' (string match -r '^ID=.*' </etc/os-release) | string trim -c '"')
+    end
+    switch "$id"
+        case macos;      set -gx STARSHIP_OS_ICON \U000F0035
+        case arch artix; set -gx STARSHIP_OS_ICON \U000F08C7
+        case cachyos;    set -gx STARSHIP_OS_ICON 
+        case ubuntu;     set -gx STARSHIP_OS_ICON \U000F0548
+        case debian;     set -gx STARSHIP_OS_ICON \U000F08DA
+        case fedora;     set -gx STARSHIP_OS_ICON \U000F08DB
+        case linuxmint;  set -gx STARSHIP_OS_ICON \U000F08ED
+        case manjaro;    set -gx STARSHIP_OS_ICON 
+        case gentoo;     set -gx STARSHIP_OS_ICON \U000F08E8
+        case alpine;     set -gx STARSHIP_OS_ICON 
+        case '*';        set -gx STARSHIP_OS_ICON \U000F033D
+    end
+end
+
 # Starship prompt
 starship init fish | source
 

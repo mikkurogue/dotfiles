@@ -109,24 +109,10 @@ echo "Setting up fastfetch configuration..."
 backup_if_exists "$HOME/.config/fastfetch" "$DOTFILES_DIR/.config/fastfetch"
 ln -sf "$DOTFILES_DIR/.config/fastfetch" "$HOME/.config/fastfetch"
 
-# Setup zsh plugins directory
-echo "Setting up zsh plugins..."
-mkdir -p "$HOME/.zsh"
-if [ ! -d "$HOME/.zsh/zsh-autosuggestions" ]; then
-    echo "Linking zsh-autosuggestions..."
-    ln -sf /usr/share/zsh/plugins/zsh-autosuggestions "$HOME/.zsh/zsh-autosuggestions"
-fi
-
-if [ ! -d "$HOME/.zsh/fzf-tab" ]; then
-    echo "Installing fzf-tab..."
-    git clone https://github.com/Aloxaf/fzf-tab "$HOME/.zsh/fzf-tab"
-fi
-
-# Link zsh-syntax-highlighting from dotfiles
-if [ ! -e "$HOME/zsh-syntax-highlighting" ]; then
-    echo "Linking zsh-syntax-highlighting from dotfiles..."
-    ln -sf "$DOTFILES_DIR/zsh/zsh-syntax-highlighting" "$HOME/zsh-syntax-highlighting"
-fi
+# Backup and symlink zsh extras (plugins are managed by zinit, which bootstraps itself)
+echo "Setting up zsh configuration directory..."
+backup_if_exists "$HOME/.config/zsh" "$DOTFILES_DIR/.config/zsh"
+ln -sf "$DOTFILES_DIR/.config/zsh" "$HOME/.config/zsh"
 
 echo ""
 echo "=================================="
@@ -137,5 +123,4 @@ echo "Your configuration files have been symlinked."
 echo "Backups of existing configs are saved with .backup extension."
 echo ""
 echo "To apply zsh changes, run: source ~/.zshrc"
-echo "To switch to fish shell, run: fish"
-echo "To change default shell to fish, run: chsh -s \$(which fish)"
+echo "To change default shell to zsh, run: chsh -s \$(which zsh)"

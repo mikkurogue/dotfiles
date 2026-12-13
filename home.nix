@@ -66,25 +66,9 @@
     # Or you can manage it declaratively here
   };
 
-  programs.zsh = {
-    enable = true;
-    enableCompletion = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
-    
-    initExtra = ''
-      eval "$(zoxide init zsh)"
-      
-      # Custom aliases
-      alias rev="$HOME/.cargo/bin/rev"
-      alias git-purge="git fetch -p && git branch --merged | grep -v '*' | grep -v 'master' | xargs git branch -d"
-      alias ..='cd ..'
-      alias ...='cd ../..'
-      alias ....='cd ../../..'
-      alias ls="eza -l --no-permissions --icons --color=always --sort=created --group-directories-first"
-      alias cat="bat"
-    '';
-  };
+  # zsh is NOT managed via programs.zsh (that would generate its own ~/.zshrc).
+  # ~/.zshrc and ~/.config/zsh are symlinked from this repo by setup.sh;
+  # plugins are handled by zinit inside .zshrc.
 
   # Fish shell is managed by modules/fish.nix - it symlinks the dotfiles
   # fish config directly instead of generating one via programs.fish.

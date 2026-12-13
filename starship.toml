@@ -1,9 +1,9 @@
 # Put custom.scm right after directory
 format = """
-$os\
+${env_var.STARSHIP_OS_ICON}\
 $username\
 $hostname\
-${custom.shell}\
+$shell\
 $directory\
 ${custom.jj}\
 $all\
@@ -56,9 +56,15 @@ style = "cyan bold"
 format = "[$path]($style)[$read_only]($read_only_style) "
 
 [os]
-disabled = false
+# Disabled: on macOS it shells out (~300ms/prompt). The shell exports
+# STARSHIP_OS_ICON once at startup instead (see .zshrc / config.fish).
+disabled = true
 style = "blue bold"
 format = "[$symbol]($style) "
+
+[env_var.STARSHIP_OS_ICON]
+style = "blue bold"
+format = "[$env_value]($style) "
 
 [os.symbols]
 Windows = ""
@@ -96,19 +102,15 @@ disabled = true
 [git_commit]
 disabled = true
 
-[custom.shell]
-command = """
-case "$STARSHIP_SHELL" in
-  nu)   echo " nu";;
-  fish) echo " ><>";;
-  zsh)  echo " zsh";;
-  bash) echo " bash";;
-  *)    echo " $STARSHIP_SHELL";;
-esac
-"""
-when = "true"
-shell = ["bash"]
-format = "[$output]($style) "
+[shell]
+# Built-in module (was a custom bash command costing ~130ms/prompt)
+disabled = false
+zsh_indicator = "\uf120 zsh"
+fish_indicator = "\uf120 ><>"
+bash_indicator = "\uf120 bash"
+nu_indicator = "\uf120 nu"
+unknown_indicator = "\uf120 ?"
+format = "[$indicator]($style) "
 style = "purple"
 
 [custom.jj]
@@ -174,7 +176,8 @@ format = "[$symbol$ram_pct]($style) "
 style = "yellow"
 
 [sudo]
-disabled = false
+# Disabled: runs `sudo -n true` each prompt (~240ms on macOS)
+disabled = true
 symbol = "󰞀 "
 format = "[$symbol]($style)"
 style = "red bold"
