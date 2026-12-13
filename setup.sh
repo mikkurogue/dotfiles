@@ -31,6 +31,8 @@ backup_if_exists() {
 echo "Setting up zsh configuration..."
 backup_if_exists "$HOME/.zshrc" "$DOTFILES_DIR/.zshrc"
 ln -sf "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
+backup_if_exists "$HOME/.zshenv" "$DOTFILES_DIR/.zshenv"
+ln -sf "$DOTFILES_DIR/.zshenv" "$HOME/.zshenv"
 
 # Backup and symlink starship.toml
 echo "Setting up starship configuration..."

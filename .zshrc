@@ -1,5 +1,5 @@
 # ~/.zshrc: interactive shell config (migrated from fish)
-# Env/PATH basics (cargo, zerobrew, vite+) live in ~/.zshenv; brew in ~/.zprofile.
+# Env/PATH basics (nix, uv, vite+) live in ~/.zshenv.
 
 # ── PATH ──────────────────────────────────────────────────────────────
 typeset -U path PKG_CONFIG_PATH   # dedupe, like fish_add_path
