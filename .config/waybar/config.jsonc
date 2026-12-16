@@ -201,8 +201,8 @@
   "custom/theme": {
     "format": "{}",
     "return-type": "json",
-    "exec": "~/.config/waybar/scripts/theme-switcher.sh",
-    "on-click": "~/.config/waybar/scripts/theme-switcher.sh --next && pkill -SIGRTMIN+10 waybar",
+    "exec": "~/.config/waybar/scripts/wallpaper-switcher.sh",
+    "on-click": "~/.config/waybar/scripts/wallpaper-switcher.sh --next && pkill -SIGRTMIN+10 waybar",
     "signal": 10,
     "interval": "once"
   },
