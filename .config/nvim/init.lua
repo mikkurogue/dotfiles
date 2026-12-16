@@ -43,7 +43,8 @@ require("core.keymaps")
 
 -- Colorscheme (see configuration/theme.lua for options)
 v.o.background = "dark"
-v.cmd("colorscheme wisteria")
+v.cmd("colorscheme rose-pine")
+-- v.cmd("colorscheme wisteria")
 -- v.cmd("colorscheme gruvbox")
 -- v.cmd("colorscheme kanagawa")
 

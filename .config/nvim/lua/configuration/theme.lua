@@ -3,6 +3,18 @@
 -- Must be loaded before `:colorscheme gruvbox`, hence priority + config = true.
 return  {
   {
+    "rose-pine/neovim",
+    name = "rose-pine",
+    lazy = false,
+    priority = 1000,
+    variant = "moon",
+    styles = {
+      bold = true,
+      italic = false,
+      transparency = false
+    }
+  },
+  {
   "ellisonleao/gruvbox.nvim",
   lazy = false,
   priority = 1000,
@@ -34,7 +46,7 @@ return  {
     transparent = false,
     terminal_colors = true
   },
-  config = function(_, opts) 
+  config = function(_, opts)
     require("wisteria").setup(opts)
   end
 }
