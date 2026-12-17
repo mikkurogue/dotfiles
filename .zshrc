@@ -98,6 +98,7 @@ _evalcache() {
 
 _evalcache mise activate zsh
 _evalcache starship init zsh --print-full-init
+[[ $OSTYPE == darwin* && -n $REX_BLOCK ]] && source $HOME/.config/zsh/rex-starship.zsh
 _evalcache zoxide init zsh
 
 # vp completions (~/.zshenv already put vp on PATH, but ran before compdef existed)

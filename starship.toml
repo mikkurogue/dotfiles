@@ -1,49 +1,51 @@
-# Put custom.scm right after directory
+# The long list is starship's default modules without the git/jj ones: $all would
+# show git a second time next to $vcs.
 format = """
 ${env_var.STARSHIP_OS_ICON}\
 $username\
 $hostname\
 $shell\
 $directory\
-${custom.jj}\
-$all\
+$vcs\
+$localip$shlvl$singularity$kubernetes$nats$vcsh$docker_context$package$bun$c\
+$cmake$cobol$cpp$daml$dart$deno$dotnet$elixir$elm$erlang$fennel$fortran\
+$gleam$golang$gradle$haskell$haxe$helm$java$julia$kotlin$lua$maven$mojo$nim\
+$nodejs$ocaml$odin$opa$perl$php$pulumi$purescript$python$quarto$raku$rlang\
+$red$ruby$rust$scala$solidity$swift$terraform$typst$vlang$vagrant$xmake$zig\
+$buf$guix_shell$nix_shell$conda$pixi$meson$spack$memory_usage$aws$gcloud\
+$openstack$azure$scaleway$direnv$env_var$mise$crystal$custom$cmd_duration$jobs\
+$battery$time$status$container$netns\
 $sudo\
 $line_break\
 [  ]()$character"""
 
-right_format = """$cmd_duration$memory_usage$battery"""
+# Colors are defined in [palettes.rex] at the bottom of this file.
+palette = "rex"
 
-palette = 'onedark'
 
 [buf]
 disabled = true
 
 [username]
-style_user = "blue bold"
-style_root = "red bold"
+style_user = "muted bold"
+style_root = "danger bold"
 format = "[$user]($style)"
 disabled = false
 show_always =true 
 
 [hostname]
 ssh_only = false 
-format = "[@$hostname](bold yellow) "
+format = "[@$hostname](muted) "
 disabled = false
 
 [character]
-error_symbol = "[󱞩 ](bold red)"
-success_symbol = "[󱞩 ](bold green)"
-
-[cmd_duration]
-min_time = 500
-show_milliseconds = true
-format = "took [$duration]($style) "
-style = "blue"
+error_symbol = "[󱞩 ](bold danger)"
+success_symbol = "[󱞩 ](bold success)"
 
 [container]
 format = "[$symbol]($style) "
-symbol = "󰡨"
-style = "purple"
+symbol = " "
+style = "muted"
 
 [line_break]
 disabled = false
@@ -52,157 +54,145 @@ disabled = false
 truncate_to_repo = false
 truncation_length = 5
 fish_style_pwd_dir_length = 1
-style = "cyan bold"
+style = "accent bold"
+read_only_style = "danger"
 format = "[$path]($style)[$read_only]($read_only_style) "
 
-[os]
-# Disabled: on macOS it shells out (~300ms/prompt). The shell exports
-# STARSHIP_OS_ICON once at startup instead (see .zshrc / config.fish).
-disabled = true
-style = "blue bold"
-format = "[$symbol]($style) "
-
 [env_var.STARSHIP_OS_ICON]
-style = "blue bold"
+style = "accent bold"
 format = "[$env_value]($style) "
 
-[os.symbols]
-Windows = ""
-Ubuntu = "󰕈"
-SUSE = ""
-Raspbian = "󰐿"
-Mint = "󰣭"
-Macos = "󰀵 "
-Manjaro = ""
-Linux = "󰌽"
-Gentoo = "󰣨"
-Fedora = "󰣛"
-Alpine = ""
-Amazon = ""
-Android = ""
-Arch = "󰣇 "
-Artix = "󰣇 "
-CachyOS = " "
-CentOS = ""
-Debian = "󰣚"
-Redhat = "󱄛"
-RedHatEnterprise = "󱄛"
+# [os.symbols]
+# Windows = ""
+# Ubuntu = "󰕈"
+# SUSE = ""
+# Raspbian = "󰐿"
+# Mint = "󰣭"
+# Macos = "󰀵 "
+# Manjaro = ""
+# Linux = "󰌽"
+# Gentoo = "󰣨"
+# Fedora = "󰣛"
+# Alpine = ""
+# Amazon = ""
+# Android = ""
+# Arch = "󰣇 "
+# Artix = "󰣇 "
+# CachyOS = " "
+# CentOS = ""
+# Debian = "󰣚"
+# Redhat = "󱄛"
+# RedHatEnterprise = "󱄛"
 
 [dotnet]
+style = "muted"
 detect_files = ["global.json", "Directory.Build.props", "Directory.Build.targets", "Packages.props"]
 
+# jj first, so colocated jj/git repos only show jj
+[vcs]
+order = ["jj", "git"]
+
+[jj_bookmark]
+style = "accent"
+truncation_length = 18
+
+[jj_change]
+prefix_style = "accent bold"
+suffix_style = "muted"
+change_offset_style = "danger bold"
+
+[jj_metrics]
+added_style = "success"
+deleted_style = "danger"
+
+[jj_status]
+style = "warning bold"
+
 [git_branch]
-disabled = true
-symbol = " "
+style = "accent"
+symbol = " "
 truncation_length = 18
 
 [git_status]
-disabled = true
+style = "warning bold"
+disabled = false 
 
 [git_commit]
-disabled = true
+style = "muted"
+disabled = false 
 
-[shell]
-# Built-in module (was a custom bash command costing ~130ms/prompt)
-disabled = false
-zsh_indicator = "\uf120 zsh"
-fish_indicator = "\uf120 ><>"
-bash_indicator = "\uf120 bash"
-nu_indicator = "\uf120 nu"
-unknown_indicator = "\uf120 ?"
-format = "[$indicator]($style) "
-style = "purple"
-
-[custom.jj]
-# command = "jj-starship --truncate-name 20 --bookmarks-display-limit 10"
-when = "jj-starship detect"
-shell = ["jj-starship"]
-format = "$output "
+# [custom.jj]
+# # command = "jj-starship --truncate-name 20 --bookmarks-display-limit 10"
+# when = "jj-starship detect"
+# shell = ["jj-starship"]
+# format = "$output "
 
 
 [nodejs]
+style = "muted"
 symbol = " "
 version_format = "${major}.${minor}"
 format = "[$symbol$version]($style) "
 
 [rust]
+style = "muted"
 symbol = "󱘗 "
-version_format = "${major}.${minor}"
+version_format = "${major}.${minor}.${patch}"
 format = "[$symbol$version]($style) "
 
 [golang]
+style = "muted"
 symbol = " "
 version_format = "${major}.${minor}"
 format = "[$symbol$version]($style) "
 
 [lua]
+style = "muted"
 symbol = " "
 version_format = "${major}.${minor}"
 format = "[$symbol$version]($style) "
 
 [deno]
+style = "muted"
 symbol = " "
 version_format = "${major}.${minor}"
 format = "[$symbol$version]($style) "
 
 [bun]
+style = "muted"
 symbol = " "
 version_format = "${major}.${minor}"
 format = "[$symbol$version]($style) "
 
 [nix_shell]
+style = "muted"
 symbol = " "
 format = "[$symbol]($style)"
+
+[zig]
+style = "muted"
+symbol = " "
+version_format = "${major}.${minor}.${patch}"
+format = "[$symbol$version]($style)"
 
 [package]
 disabled = true
 
+[python]
+style = "muted"
 
-[battery]
-format = "[$symbol$percentage]($style) "
-full_symbol = "󰁹 "
-charging_symbol = "󰂄 "
-discharging_symbol = "󰂃 "
+[docker_context]
+style = "muted"
 
-[[battery.display]]
-threshold = 100
-style = "green"
+[cmd_duration]
+style = "muted"
 
-[memory_usage]
-disabled = false
-threshold = 75
-symbol = "󰍛 "
-format = "[$symbol$ram_pct]($style) "
-style = "yellow"
-
-[sudo]
-# Disabled: runs `sudo -n true` each prompt (~240ms on macOS)
-disabled = true
-symbol = "󰞀 "
-format = "[$symbol]($style)"
-style = "red bold"
-
-[palettes.onedark]
-# OneDark Pro theme
-red = "#e06c75"
-green = "#98c379"
-yellow = "#e5c07b"
-blue = "#61afef"
-purple = "#c678dd"
-pink = "#c678dd"
-peach = "#d19a66"
-lavender = "#c678dd"
-sapphire = "#56b6c2"
-cyan = "#56b6c2"
-text = "#abb2bf"
-subtext1 = "#9da5b4"
-subtext0 = "#848b98"
-overlay2 = "#7f848e"
-overlay1 = "#636d83"
-overlay0 = "#5c6370"
-surface2 = "#4b5263"
-surface1 = "#3e4451"
-surface0 = "#323842"
-base = "#282c34"
-mantle = "#21252b"
-crust = "#1b1f23"
+# Fallback colors (the terminal's own). Inside Rex, ~/.config/zsh/rex-starship.zsh
+# replaces this table with the active theme's interface colors.
+[palettes.rex]
+accent = "cyan"
+fg = "white"
+muted = "bright-black"
+danger = "red"
+success = "green"
+warning = "yellow"
