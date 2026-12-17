@@ -24,6 +24,7 @@
   "peekr.nvim": { "branch": "master", "commit": "129dc902c7088949be83e5276e1b73aac21cb143" },
   "persistence.nvim": { "branch": "main", "commit": "b20b2a7887bd39c1a356980b45e03250f3dce49c" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
+  "rex-theme.nvim": { "branch": "main", "commit": "6a2a96ee325ba703330c20a35a18cbb095b30bea" },
   "rose-pine": { "branch": "main", "commit": "ff483051a47e27d84bdef47703538df1ed9f4a47" },
   "sops.nvim": { "branch": "main", "commit": "26592d8fab2a4c133d2a5d95e90d2ba54eb3c018" },
   "tiny-inline-diagnostic.nvim": { "branch": "main", "commit": "02804864ff560cf99be11ba4e5a0a7ef62f8593b" },
