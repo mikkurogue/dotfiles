@@ -78,12 +78,12 @@ v.lsp.config['crates'] = {
   filetypes = {'toml'},
   root_markers = {'Cargo.toml'}
 }
-
-v.lsp.config('zzls', {
-  cmd = { 'zzls', 'server' },
-  filetypes = {'zig'}
-})
-
+--
+-- v.lsp.config('zzls', {
+--   cmd = { 'zzls', 'server' },
+--   filetypes = {'zig'}
+-- })
+--
 
 local lsps = {
   'rust_analyzer',
@@ -102,7 +102,8 @@ local lsps = {
   'bash-language-server',
   'emmet_language_server',
   'crates',
-  'zzls'
+  'zls'
+  -- 'zzls'
 }
 
 v.lsp.enable(lsps)

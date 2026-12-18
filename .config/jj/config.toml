@@ -59,7 +59,7 @@ if(self && !current_working_copy && !immutable && !conflict && in_branch(self),
 
 [aliases]
 bm = ["bookmark"]
-gf = ["git", "fetch"]
+fetch = ["git", "fetch"]
 gp = ["git", "push"]
 n = ["new"]
 rbo = ["rebase", "-d", "closest_bookmark(@)"]
