@@ -1,1 +1,3 @@
-../../waybar/scripts/rex-theme.py
+#!/bin/sh
+# rex-theme hook: regenerate the waybar Rex stylesheet.
+exec "${REX_THEME_BIN:-rex-theme}" waybar

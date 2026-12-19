@@ -33,7 +33,7 @@ case "${1:-}" in
         next="${themes[$next_idx]}"
         # Rex: re-read the live palette from Rex before applying
         if [[ "$(basename "$next")" == style-rex.css ]]; then
-            "$WAYBAR_DIR/scripts/rex-theme.py" >/dev/null 2>&1 || true
+            "$HOME/.local/bin/rex-theme" waybar >/dev/null 2>&1 || true
         fi
         cp "$next" "$WAYBAR_DIR/style.css"
         echo "$next" > "$STATE_FILE"
