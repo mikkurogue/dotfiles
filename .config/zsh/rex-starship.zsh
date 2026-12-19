@@ -1,7 +1,8 @@
 # Color the starship prompt with the active Rex theme's interface colors.
 # Writes a copy of starship.toml with its [palettes.rex] table filled in from
-# Rex. It is rebuilt before a prompt only when Rex's or macOS's preferences,
-# starship.toml or this file changed; otherwise this is just a few file-time
+# Rex (macOS: Rex.app's preferences; Linux: rex-theme's current.json). It is
+# rebuilt before a prompt only when the Rex theme, starship.toml or this file
+# changed; otherwise this is just a few file-time
 # checks. Run `rex-starship` to force a rebuild.
 
 typeset -g _rex_starship_out=${XDG_CACHE_HOME:-$HOME/.cache}/starship/rex.toml
@@ -45,9 +46,19 @@ first(.[] | select(.id == $id))
   end
 | to_entries[] | "\(.key) = \"\(.value | hex)\""'
 
+# Linux (Rex Rune, Rexia): `rex-theme` (~/.config/rex-theme) keeps this file on
+# the active theme, with the same interface tokens as Rex.app's themes.
+typeset -g _rex_starship_theme=${XDG_CACHE_HOME:-$HOME/.cache}/rex-theme/current.json
+
 # Print the active theme's palette lines
 _rex_starship_colors() {
   emulate -L zsh
+  if [[ $OSTYPE != darwin* ]]; then
+    [[ -r $_rex_starship_theme ]] || return
+    jq -r '.tokens | {accent, fg: .text, muted: ."text-secondary", danger, success, warning}
+      | to_entries[] | "\(.key) = \"\(.value)\""' $_rex_starship_theme
+    return
+  fi
   local prefs=com.superlogical.rex mode id colors
   local -a files
   mode=$(defaults read $prefs Workspace.appearance 2>/dev/null)
@@ -85,6 +96,7 @@ _rex_starship_precmd() {
   for f in \
     $HOME/Library/Preferences/com.superlogical.rex.plist \
     $HOME/Library/Preferences/.GlobalPreferences.plist \
+    $_rex_starship_theme \
     $HOME/.config/starship.toml \
     $_rex_starship_src
   do

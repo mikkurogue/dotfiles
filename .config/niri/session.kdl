@@ -43,6 +43,8 @@ environment {
 spawn-at-startup "kunai" "daemon"
 spawn-at-startup "vicinae" "server"
 spawn-at-startup "waybar" "-c" "/home/mikku/.config/waybar/config-niri.jsonc"
+// Follow the Rex Rune / Rexia theme: waybar via hooks.d, nvim via ~/.cache/rex-theme
+spawn-at-startup "/home/mikku/.config/rex-theme/rex-theme" "watch"
 spawn-at-startup "awww-daemon"
 // spawn-at-startup "dunst"
 spawn-at-startup "snappy-switcher" "--daemon"

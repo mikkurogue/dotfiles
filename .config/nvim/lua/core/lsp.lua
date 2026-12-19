@@ -73,6 +73,17 @@ v.lsp.config('tsc', {
   root_markers = { 'tsconfig.json', 'jsconfig.json', 'package.json', '.git' },
 })
 
+v.lsp.config('rust_analyzer', {
+  settings = {
+    ['rust-analyzer'] = {
+      check = {
+        command = 'clippy',
+        -- extraArgs = { '--', '-W', 'clippy::pedantic' },
+      },
+    },
+  },
+})
+
 v.lsp.config['crates'] = {
   cmd = { "crates-lsp" },
   filetypes = {'toml'},

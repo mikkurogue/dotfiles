@@ -31,6 +31,10 @@ case "${1:-}" in
         # Cycle to next theme
         next_idx=$(( (current_idx + 1) % ${#themes[@]} ))
         next="${themes[$next_idx]}"
+        # Rex: re-read the live palette from Rex before applying
+        if [[ "$(basename "$next")" == style-rex.css ]]; then
+            "$WAYBAR_DIR/scripts/rex-theme.py" >/dev/null 2>&1 || true
+        fi
         cp "$next" "$WAYBAR_DIR/style.css"
         echo "$next" > "$STATE_FILE"
         ;;

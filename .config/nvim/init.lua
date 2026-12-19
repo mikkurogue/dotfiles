@@ -43,7 +43,9 @@ require("core.keymaps")
 
 -- Colorscheme (see configuration/theme.lua for options)
 v.o.background = "dark"
-v.cmd("colorscheme rose-pine")
+-- rex-theme (configuration/rex-theme.lua) picks the colorscheme and follows
+-- Rex; rose-pine is its fallback. A :colorscheme here would override it.
+-- v.cmd("colorscheme rose-pine")
 -- v.cmd("colorscheme wisteria")
 -- v.cmd("colorscheme gruvbox")
 -- v.cmd("colorscheme kanagawa")
