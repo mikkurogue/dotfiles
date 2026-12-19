@@ -19,6 +19,9 @@ $sudo\
 $line_break\
 [  ]()$character"""
 
+# The [  ]() wrapper keeps the 2-space indent on line 2: starship trims bare
+# leading spaces after a line break.
+
 # Colors are defined in [palettes.rex] at the bottom of this file.
 palette = "rex"
 
@@ -31,10 +34,10 @@ style_user = "muted bold"
 style_root = "danger bold"
 format = "[$user]($style)"
 disabled = false
-show_always =true 
+show_always = true
 
 [hostname]
-ssh_only = false 
+ssh_only = false
 format = "[@$hostname](muted) "
 disabled = false
 
@@ -62,28 +65,6 @@ format = "[$path]($style)[$read_only]($read_only_style) "
 style = "accent bold"
 format = "[$env_value]($style) "
 
-# [os.symbols]
-# Windows = ""
-# Ubuntu = "󰕈"
-# SUSE = ""
-# Raspbian = "󰐿"
-# Mint = "󰣭"
-# Macos = "󰀵 "
-# Manjaro = ""
-# Linux = "󰌽"
-# Gentoo = "󰣨"
-# Fedora = "󰣛"
-# Alpine = ""
-# Amazon = ""
-# Android = ""
-# Arch = "󰣇 "
-# Artix = "󰣇 "
-# CachyOS = " "
-# CentOS = ""
-# Debian = "󰣚"
-# Redhat = "󱄛"
-# RedHatEnterprise = "󱄛"
-
 [dotnet]
 style = "muted"
 detect_files = ["global.json", "Directory.Build.props", "Directory.Build.targets", "Packages.props"]
@@ -107,6 +88,10 @@ deleted_style = "danger"
 
 [jj_status]
 style = "warning bold"
+format = "([$all]($style) )"
+description_empty = " "
+conflicted = " "
+immutable = " "
 
 [git_branch]
 style = "accent"
@@ -115,18 +100,16 @@ truncation_length = 18
 
 [git_status]
 style = "warning bold"
-disabled = false 
+disabled = false
+
+[git_metrics]
+disabled = false
+added_style = "success"
+deleted_style = "danger"
 
 [git_commit]
 style = "muted"
-disabled = false 
-
-# [custom.jj]
-# # command = "jj-starship --truncate-name 20 --bookmarks-display-limit 10"
-# when = "jj-starship detect"
-# shell = ["jj-starship"]
-# format = "$output "
-
+disabled = false
 
 [nodejs]
 style = "muted"
@@ -167,13 +150,13 @@ format = "[$symbol$version]($style) "
 [nix_shell]
 style = "muted"
 symbol = " "
-format = "[$symbol]($style)"
+format = "[$symbol]($style) "
 
 [zig]
 style = "muted"
 symbol = " "
 version_format = "${major}.${minor}.${patch}"
-format = "[$symbol$version]($style)"
+format = "[$symbol$version]($style) "
 
 [package]
 disabled = true
