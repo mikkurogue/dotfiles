@@ -78,6 +78,10 @@ v.lsp.config('rust_analyzer', {
     ['rust-analyzer'] = {
       check = {
         command = 'clippy',
+        -- Check only the package of the saved file (`-p <pkg>`), not
+        -- `--workspace`: keeps dependency features aligned with running
+        -- cargo from the crate directory, so deps aren't rebuilt per shape.
+        workspace = false,
         -- extraArgs = { '--', '-W', 'clippy::pedantic' },
       },
     },

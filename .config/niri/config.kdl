@@ -306,7 +306,8 @@ binds {
     Mod+Space hotkey-overlay-title="Vicinae launcher" { spawn "vicinae" "toggle"; }
     Mod+N hotkey-overlay-title="Notification center" { spawn "swaync-client" "-t" "-sw"; }
 
-    Ctrl+Alt+W hotkey-overlay-title="Restart waybar" { spawn-sh "killall waybar || waybar -c ~/.config/waybar/config-niri.jsonc"; }
+    // Ctrl+Alt+W hotkey-overlay-title="Restart waybar" { spawn-sh "killall waybar || waybar -c ~/.config/waybar/config-niri.jsonc"; }
+     Ctrl+Alt+W hotkey-overlay-title="Restart risland" { spawn-sh "killall risland || $HOME/.cargo/bin/risland"; }
     
     // Clipboard manager
     Mod+Ctrl+V hotkey-overlay-title="Clipboard manager" { spawn "walker" "-m" "clipboard"; }
@@ -593,3 +594,4 @@ binds {
     Mod+Shift+E { quit; }
     Ctrl+Alt+Delete { quit; }
 }
+

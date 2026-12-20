@@ -40,9 +40,10 @@ environment {
     GDK_SCALE "1"
 }
 
-spawn-at-startup "kunai" "daemon"
+spawn-at-startup "$HOME/.cargo/bin/kunai" "daemon"
 spawn-at-startup "vicinae" "server"
-spawn-at-startup "waybar" "-c" "/home/mikku/.config/waybar/config-niri.jsonc"
+spawn-sh-at-startup "$HOME/.cargo/bin/risland > $XDG_RUNTIME_DIR/risland.log 2>&1"
+// spawn-at-startup "waybar" "-c" "/home/mikku/.config/waybar/config-niri.jsonc"
 // Follow the Rex Rune / Rexia theme: waybar via hooks.d, nvim via ~/.cache/rex-theme
 spawn-at-startup "/home/mikku/.local/bin/rex-theme" "watch"
 spawn-at-startup "awww-daemon"

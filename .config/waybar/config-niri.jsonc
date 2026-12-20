@@ -24,7 +24,6 @@
     "niri/language",
     "tray",
     "custom/theme",
-    "custom/power"
   ],
 
   "niri/workspaces": {
