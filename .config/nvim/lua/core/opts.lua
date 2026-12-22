@@ -73,3 +73,6 @@ v.api.nvim_create_autocmd("TextYankPost", {
     })
   end
 })
+
+-- Blood (https://github.com/anomalyco/blood): `.blood` files incl. package.blood
+vim.filetype.add({ extension = { blood = 'blood' } })

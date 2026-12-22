@@ -93,6 +93,13 @@ v.lsp.config['crates'] = {
   filetypes = {'toml'},
   root_markers = {'Cargo.toml'}
 }
+-- Blood: the language server is built into the `blood` CLI
+v.lsp.config('blood', {
+  cmd = { 'blood', 'lsp' },
+  filetypes = { 'blood' },
+  root_markers = { 'workspace.blood', 'package.blood', '.git' },
+})
+
 --
 -- v.lsp.config('zzls', {
 --   cmd = { 'zzls', 'server' },
@@ -117,7 +124,8 @@ local lsps = {
   'bash-language-server',
   'emmet_language_server',
   'crates',
-  'zls'
+  'zls',
+  'blood',
   -- 'zzls'
 }
 

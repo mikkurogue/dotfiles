@@ -2,20 +2,22 @@
 # Env/PATH basics (nix, uv, vite+) live in ~/.zshenv.
 
 # ── PATH ──────────────────────────────────────────────────────────────
-typeset -U path PKG_CONFIG_PATH   # dedupe, like fish_add_path
-
-path=(
-  $HOME/.nix-profile/bin
-  /nix/var/nix/profiles/default/bin
-  $HOME/.cargo/bin
-  $HOME/.zerobrew/bin
-  /opt/zerobrew/prefix/bin
-  /opt/zerobrew/bin
-  $path
-  /usr/local/go/bin
-  /Applications/Docker.app/Contents/Resources/bin
-)
-path=(${^path}(N-/))               # drop dirs that don't exist
+# Entries live in ~/.config/zsh/path.zsh. Open shells re-source it before the
+# next prompt whenever it changes, so no need to `source ~/.zshrc`.
+_path_file=$HOME/.config/zsh/path.zsh
+_path_mtime=0
+_reload_path() {
+  zmodload -F zsh/stat b:zstat
+  local m
+  m=$(zstat +mtime $_path_file 2>/dev/null) || return 0
+  if (( m != _path_mtime )); then
+    _path_mtime=$m
+    source $_path_file
+  fi
+}
+_reload_path
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _reload_path
 
 export NX_TUI=false
 
