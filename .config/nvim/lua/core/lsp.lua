@@ -88,11 +88,6 @@ v.lsp.config('rust_analyzer', {
   },
 })
 
-v.lsp.config['crates'] = {
-  cmd = { "crates-lsp" },
-  filetypes = {'toml'},
-  root_markers = {'Cargo.toml'}
-}
 
 v.lsp.config('cargo_ws_lsp', {
   cmd = { 'cargo-ws-lsp' },
@@ -147,7 +142,6 @@ local lsps = {
   'vue_ls',
   'bash-language-server',
   'emmet_language_server',
-  'crates',
   'cargo_ws_lsp',
   'zls',
   'blood',
