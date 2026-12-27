@@ -16,5 +16,6 @@ path=(
   /usr/local/go/bin
   /Applications/Docker.app/Contents/Resources/bin
   $HOME/.blood/bin
+  $HOME/.forge/bin
 )
 path=(${^path}(N-/))               # drop dirs that don't exist

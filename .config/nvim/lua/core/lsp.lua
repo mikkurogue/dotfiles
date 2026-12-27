@@ -93,6 +93,30 @@ v.lsp.config['crates'] = {
   filetypes = {'toml'},
   root_markers = {'Cargo.toml'}
 }
+
+v.lsp.config('cargo_ws_lsp', {
+  cmd = { 'cargo-ws-lsp' },
+  filetypes = { 'toml' },
+  -- Only attach to Cargo.toml, not every TOML file.
+  root_dir = function(bufnr, on_dir)
+    local name = v.api.nvim_buf_get_name(bufnr)
+    if v.fs.basename(name) == 'Cargo.toml' then
+      on_dir(v.fs.dirname(name))
+    end
+  end,
+  -- Dependency versions are inlay hints, which Neovim keeps off by default.
+  on_attach = function(_, bufnr)
+    v.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+  end,
+  init_options = {
+    -- Show "✓ x.y.z" for deps that are already up to date (default: true).
+    showUpToDate = true,
+    -- "dotted" -> tokio.workspace = true        (default)
+    -- "inline" -> tokio = { workspace = true }
+    workspaceDependencyStyle = 'dotted',
+  },
+})
+
 -- Blood: the language server is built into the `blood` CLI
 v.lsp.config('blood', {
   cmd = { 'blood', 'lsp' },
@@ -124,6 +148,7 @@ local lsps = {
   'bash-language-server',
   'emmet_language_server',
   'crates',
+  'cargo_ws_lsp',
   'zls',
   'blood',
   -- 'zzls'
