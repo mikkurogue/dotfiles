@@ -48,7 +48,7 @@ v.o.background = "dark"
 -- v.cmd("colorscheme rose-pine")
 -- v.cmd("colorscheme wisteria")
 -- v.cmd("colorscheme gruvbox")
--- v.cmd("colorscheme kanagawa")
+v.cmd("colorscheme ferric-forge")
 
 require("bufferline").setup{}
 

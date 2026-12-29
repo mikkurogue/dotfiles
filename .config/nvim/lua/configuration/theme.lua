@@ -3,6 +3,11 @@
 -- Must be loaded before `:colorscheme gruvbox`, hence priority + config = true.
 return  {
   {
+    "freddiehaddad/ferric.nvim",
+    lazy = false,
+    priority = 1000,
+  },
+  {
     "rose-pine/neovim",
     name = "rose-pine",
     lazy = false,
