@@ -179,3 +179,4 @@ fzf-cd-widget() {
 }
 zle -N fzf-cd-widget
 bindkey '^[c' fzf-cd-widget
+[[ $OSTYPE != linux* || -S $SSH_AUTH_SOCK ]] || export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
