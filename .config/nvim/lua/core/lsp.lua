@@ -76,6 +76,10 @@ v.lsp.config('tsc', {
 v.lsp.config('rust_analyzer', {
   settings = {
     ['rust-analyzer'] = {
+      -- Own target dir (target/rust-analyzer): RA's startup build uses different
+      -- flags/RUSTC_WRAPPER than terminal cargo/forge builds, so sharing target/
+      -- made each invalidate the other and rebuild on every nvim open.
+      cargo = { targetDir = true },
       check = {
         command = 'clippy',
         -- Check only the package of the saved file (`-p <pkg>`), not
